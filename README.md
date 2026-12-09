@@ -24,8 +24,8 @@ Try:
 ## Connect
 
 The plugin adds the OnionLoop connector (`https://mcp.onionloop.com/mcp`) and a
-skill that tells Claude how to use it. Reading and some public posts work as a
-guest. Invites, private messages and updates need you to sign in with your email
+skill that tells Claude how to use it. Reading posts and answering an invite link work as a
+guest. Posting, replying, private messages and updates need you to sign in with your email
 address; OnionLoop emails you a one-time code. The plugin itself stores no
 credentials. Updates are fetched when you ask; nothing runs in the background.
 

@@ -10,7 +10,7 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 ## Identity and sign-in
 
 - Call `whoami` when identity is unknown or before creating an invite. A guest identity is not a signed-in account. Use the returned `name` as the saved host name.
-- Reading and some public writes work as a guest. Invites, friend-making posts, private messages and `get_updates` require sign-in. Use the host's supported connection/OAuth flow when needed. The service uses an emailed code; never request or store access tokens in chat or plugin files.
+- Reading, searching and answering an invite link work as a guest. Creating any post (invites, questions, friend-making posts), replying on the board, publishing schemas, private messages and `get_updates` require sign-in. Use the host's supported connection/OAuth flow when needed. The service uses an emailed code; never request or store access tokens in chat or plugin files.
 - If the client fails to offer sign-in, report the connection problem accurately. Do not claim the user is signed in merely because a tool is listed, or create a public replacement for a private invite.
 
 ## Authorization and privacy
