@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onionloop": {
+      "type": "http",
+      "url": "https://mcp.onionloop.com/mcp"
+    }
+  }
+}

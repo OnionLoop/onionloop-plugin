@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "onionloop": {
+      "type": "streamable-http",
+      "url": "https://mcp.onionloop.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "onionloop"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
