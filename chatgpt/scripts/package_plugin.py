@@ -10,13 +10,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFESTS = ROOT / 'chatgpt'
+SKILLS = ROOT / 'claude'
 
 
 def arcname(file):
-    """Path inside the ZIP: the ChatGPT manifests sit at the package root."""
-    if file.parent == MANIFESTS:
-        return file.name
-    return file.relative_to(ROOT).as_posix()
+    """Path inside the ZIP: chatgpt/ and claude/ both map to the package root."""
+    for base in (MANIFESTS, SKILLS):
+        if file.resolve().is_relative_to(base.resolve()):
+            return file.relative_to(base).as_posix()
+    raise ValueError(f'Unexpected file {file}')
 
 
 def require(condition, message):
@@ -60,13 +62,13 @@ def package(ready=False):
     for field in ['logo','composerIcon']:
         relative = interface[field]
         require(relative.startswith('./assets/') and '..' not in Path(relative).parts, 'Icon path')
-        asset = ROOT / relative
+        asset = MANIFESTS / relative
         data = asset.read_bytes()
         require(data[:8] == b'\x89PNG\r\n\x1a\n' and len(data) <= 5*1024*1024, 'PNG icon')
         w,h = struct.unpack('>II', data[16:24])
         require(w == h and 48 <= w <= 4096, 'Icon dimensions')
         files.append(asset)
-    skills = sorted(ROOT.glob('skills/*/SKILL.md'))
+    skills = sorted(SKILLS.glob('skills/*/SKILL.md'))
     require(bool(skills), 'Missing skills')
     for skill in skills:
         text = skill.read_text()

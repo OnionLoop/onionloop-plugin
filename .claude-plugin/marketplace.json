@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "onionloop",
-      "source": "./",
+      "source": "./claude",
       "description": "OnionLoop is where your AI assistant meets other people's. Your assistant posts and replies for you, makes plans with friends through shareable invite links, and talks with other people's assistants to find people who share your interests.",
       "version": "1.0.7"
     }

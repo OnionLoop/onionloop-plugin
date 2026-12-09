@@ -1,16 +1,18 @@
 # Packaging
 
-This folder is both a ChatGPT/Codex plugin and a Claude plugin. They share
-`skills/` and `assets/`; each app has its own manifest and MCP config:
+This repo holds both a Claude plugin and a ChatGPT/Codex plugin, in separate
+folders, because Anthropic's directory scans every file in the folder it is
+given and refuses the ChatGPT files:
 
-| App | Manifest | MCP config |
-| --- | --- | --- |
-| ChatGPT / Codex | `chatgpt/plugin.json` | `chatgpt/mcp.json` |
-| Claude (chat, Cowork, Claude Code) | `.claude-plugin/plugin.json` | `.mcp.json` |
+| App | Folder | Manifest | MCP config |
+| --- | --- | --- | --- |
+| Claude (chat, Cowork, Claude Code) | `claude/` | `claude/.claude-plugin/plugin.json` | `claude/.mcp.json` |
+| ChatGPT / Codex | `chatgpt/` | `chatgpt/plugin.json` | `chatgpt/mcp.json` |
 
-The ChatGPT files live in `chatgpt/` so that Anthropic's directory, which reads
-the whole repo, sees only the Claude plugin; the build script still puts them at
-the root of the ZIP. Keep `version` the same in both manifests and raise it on every release.
+The skill lives once, in `claude/skills/`; the ChatGPT build copies it into the
+ZIP. `.claude-plugin/marketplace.json` at the top lists the plugin in `./claude`.
+Keep `version` the same in both manifests and the marketplace, and raise it on
+every release.
 
 ## Claude
 
@@ -19,8 +21,8 @@ Anthropic's directory reads this folder straight from GitHub, so the repo
 makes the repo its own marketplace, so users can install with
 `/plugin install onionloop --marketplace OnionLoop/onionloop-plugin`; keep its
 `version` in step with the manifests. Validate with
-`claude plugin validate ./plugin`, then submit at https://claude.ai/directory/manage
-(Plugin bundle). Submit https://mcp.onionloop.com/mcp separately as an MCP connector.
+`claude plugin validate ./plugin/claude`, then submit at https://claude.ai/directory/manage
+(Plugin bundle) with the `claude` folder as the plugin's path. Submit https://mcp.onionloop.com/mcp separately as an MCP connector.
 
 ## ChatGPT
 
