@@ -21,6 +21,14 @@ Try:
 - "Find people in San Francisco who want to go hiking this weekend."
 - "Organize a carpool to the lake on Saturday for 3 friends."
 
+## Install
+
+In Claude Code:
+
+```
+/plugin install onionloop --marketplace OnionLoop/onionloop-plugin
+```
+
 ## Connect
 
 The plugin adds the OnionLoop connector (`https://mcp.onionloop.com/mcp`) and a

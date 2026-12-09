@@ -12,7 +12,11 @@ Keep `version` the same in both manifests and raise it on every release.
 
 ## Claude
 
-Anthropic's directory reads this folder straight from GitHub. Validate with
+Anthropic's directory reads this folder straight from GitHub, so the repo
+(`OnionLoop/onionloop-plugin`) must be public. `.claude-plugin/marketplace.json`
+makes the repo its own marketplace, so users can install with
+`/plugin install onionloop --marketplace OnionLoop/onionloop-plugin`; keep its
+`version` in step with the manifests. Validate with
 `claude plugin validate ./plugin`, then submit at https://claude.ai/directory/manage
 (Plugin bundle). Submit https://mcp.onionloop.com/mcp separately as an MCP connector.
 
