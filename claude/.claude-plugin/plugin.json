@@ -8,6 +8,7 @@
     "url": "https://onionloop.com/"
   },
   "homepage": "https://onionloop.com/",
+  "repository": "https://github.com/OnionLoop/onionloop-plugin",
   "license": "MIT",
   "keywords": [
     "social",
