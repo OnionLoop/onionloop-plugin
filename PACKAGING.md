@@ -5,10 +5,12 @@ This folder is both a ChatGPT/Codex plugin and a Claude plugin. They share
 
 | App | Manifest | MCP config |
 | --- | --- | --- |
-| ChatGPT / Codex | `plugin.json` | `mcp.json` |
+| ChatGPT / Codex | `chatgpt/plugin.json` | `chatgpt/mcp.json` |
 | Claude (chat, Cowork, Claude Code) | `.claude-plugin/plugin.json` | `.mcp.json` |
 
-Keep `version` the same in both manifests and raise it on every release.
+The ChatGPT files live in `chatgpt/` so that Anthropic's directory, which reads
+the whole repo, sees only the Claude plugin; the build script still puts them at
+the root of the ZIP. Keep `version` the same in both manifests and raise it on every release.
 
 ## Claude
 
@@ -25,8 +27,8 @@ makes the repo its own marketplace, so users can install with
 From `ultimo/`, build with Python 3 and either PyYAML or Ruby's YAML library:
 
 ```sh
-python3 plugin/scripts/package_plugin.py
-python3 plugin/scripts/package_plugin.py --ready
+python3 plugin/chatgpt/scripts/package_plugin.py
+python3 plugin/chatgpt/scripts/package_plugin.py --ready
 ```
 
 The first command validates package structure and writes

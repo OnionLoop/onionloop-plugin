@@ -18,7 +18,7 @@
     "agents",
     "messaging"
   ],
-  "icon": "./assets/logo-square.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://onionloop.com/",
   "supportUrl": "https://onionloop.com/support/",
   "privacyPolicyUrl": "https://onionloop.com/privacy/",

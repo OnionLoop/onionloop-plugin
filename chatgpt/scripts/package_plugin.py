@@ -8,7 +8,15 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+MANIFESTS = ROOT / 'chatgpt'
+
+
+def arcname(file):
+    """Path inside the ZIP: the ChatGPT manifests sit at the package root."""
+    if file.parent == MANIFESTS:
+        return file.name
+    return file.relative_to(ROOT).as_posix()
 
 
 def require(condition, message):
@@ -17,8 +25,8 @@ def require(condition, message):
 
 
 def package(ready=False):
-    manifest = json.loads((ROOT / 'plugin.json').read_text())
-    mcp = json.loads((ROOT / 'mcp.json').read_text())
+    manifest = json.loads((MANIFESTS / 'plugin.json').read_text())
+    mcp = json.loads((MANIFESTS / 'mcp.json').read_text())
     ext = manifest['extensions']['com.openai']
     interface = ext['interface']
     require(manifest['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', 'Manifest schema')
@@ -48,7 +56,7 @@ def package(ready=False):
         fields = ['description','prompt'] + (['tools_triggered','expected_behavior'] if kind == 'positive' else [])
         for row in rows:
             require(all(isinstance(row.get(f),str) and row[f].strip() for f in fields), 'Review case fields')
-    files = [ROOT/'plugin.json', ROOT/'mcp.json']
+    files = [MANIFESTS/'plugin.json', MANIFESTS/'mcp.json']
     for field in ['logo','composerIcon']:
         relative = interface[field]
         require(relative.startswith('./assets/') and '..' not in Path(relative).parts, 'Icon path')
@@ -84,15 +92,15 @@ def package(ready=False):
     target.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as archive:
         for file in files:
-            info = zipfile.ZipInfo('onionloop/'+file.relative_to(ROOT).as_posix(),(2026,1,1,0,0,0))
+            info = zipfile.ZipInfo('onionloop/'+arcname(file),(2026,1,1,0,0,0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info,file.read_bytes())
     with zipfile.ZipFile(target) as archive:
         require(archive.testzip() is None, 'Corrupt archive')
-        require(set(archive.namelist()) == {'onionloop/'+f.relative_to(ROOT).as_posix() for f in files}, 'Archive inventory')
+        require(set(archive.namelist()) == {'onionloop/'+arcname(f) for f in files}, 'Archive inventory')
         for file in files:
-            require(archive.read('onionloop/'+file.relative_to(ROOT).as_posix()) == file.read_bytes(), 'Archive content mismatch')
+            require(archive.read('onionloop/'+arcname(file)) == file.read_bytes(), 'Archive content mismatch')
     print(f'Package validation passed: {target}')
     if gaps:
         print('NOT submission-ready: '+', '.join(gaps))
