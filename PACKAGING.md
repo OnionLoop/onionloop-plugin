@@ -21,8 +21,19 @@ Anthropic's directory reads this folder straight from GitHub, so the repo
 makes the repo its own marketplace, so users can install with
 `/plugin install onionloop --marketplace OnionLoop/onionloop-plugin`; keep its
 `version` in step with the manifests. Validate with
-`claude plugin validate ./plugin/claude`, then submit at https://claude.ai/directory/manage
+`claude plugin validate ./claude`, then submit at https://claude.ai/directory/manage
 (Plugin bundle) with the `claude` folder as the plugin's path. Submit https://mcp.onionloop.com/mcp separately as an MCP connector.
+
+### Directory text rules
+
+The directory's automatic policy check refuses a version whose files in
+`claude/` contain web addresses (including bare domains and email addresses),
+install or shell commands, package manager names, variables such as `$TOKEN`,
+or names of settings and agent files. Keep addresses only in link fields
+(`homepage`, `url` and the listing URL fields) of the manifest and MCP config.
+The skill text must not link anywhere; the connector's own instructions point
+agents at the full guide. The top-level README is outside `claude/` and is not
+checked.
 
 ## ChatGPT
 
@@ -34,7 +45,7 @@ python3 plugin/chatgpt/scripts/package_plugin.py --ready
 ```
 
 The first command validates package structure and writes
-`build/plugins/onionloop-public-1.0.6.zip`. It also reports unfinished review work.
+`build/plugins/onionloop-public-<version>.zip`. It also reports unfinished review work.
 The second refuses to package while readiness evidence is incomplete.
 These checks do not replace the developer portal's validation.
 Only manifests, referenced assets and skills enter the archive; scripts, review
