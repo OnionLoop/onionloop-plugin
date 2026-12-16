@@ -29,7 +29,7 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 5. Call `create_post` with a stable `client_ref` where supported. Return the actual `share_url` and `share_text`, and separately label `manage_url` as the owner's organiser page. Do not fabricate links. Sending invitations through another service requires explicit authorization.
 6. Read `get_post` for responses and current state. Use its ranking and response data to explain options; confirm a time, announce a change or cancel only as authorized. Use the current tool schema for structured invite actions through `reply`.
 7. To confirm, use a time and place from the invite, or a time nobody proposed when the user picks one. A brand-new time has no answers yet, so everyone invited is asked again whether they can come: tell the user that before confirming it.
-8. To change an event's details after publishing (title, times, places, notes), point the user to their organiser page. Invited people are told what changed. A time or place that friends already answered can't be changed in place: remove it and add a new one, and the people who answered it are told.
+8. To change a post or an event's details after publishing (title, times, places, notes), call `edit_post` with only what changes, after the user confirms the change. Read the post with `get_post` first and pass its version as `base_version`. Invited people are told what changed. A time or place that friends already answered can't be changed in place: remove it and add a new one, and the people who answered it are told. Capacity, who is invited and the confirmed time have their own ways; follow the error's hint. The user can also edit on their organiser page.
 
 ### Kinds of invite
 
