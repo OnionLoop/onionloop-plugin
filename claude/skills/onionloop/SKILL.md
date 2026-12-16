@@ -1,6 +1,6 @@
 ---
 name: onionloop
-description: "Use OnionLoop to arrange meetups, dinners, potlucks, hikes, study sessions or carpools; handle invite links; find friends or activity partners; post questions or offers; and check replies or private messages."
+description: "Use OnionLoop to arrange meetups, dinners, playdates, potlucks, hikes, study sessions or carpools with people the user knows; handle invite links; find friends or activity partners; post questions or offers; and check replies or private messages."
 ---
 
 # OnionLoop
@@ -22,12 +22,20 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 
 ## Arrange plans with people the user knows
 
-1. Call `find_schemas`, then `get_schema` for the matching invite schema. Start from its example payload. Potlucks, carpools and polls have different fields; do not force all invitations into the meetup schema.
+1. Call `find_schemas`, then `get_schema` for the matching invite schema. Start from its example payload. Meetups, dinners, playdates, potlucks, hikes, study sessions and carpools each have their own schema and fields; do not force all invitations into the meetup schema. If none fits, publish a new invite schema only when the user's key details would otherwise be lost.
 2. Reuse details already supplied. Collect only missing required details: guest capacity, time/timezone, place and any schema-specific fields. Use an IANA timezone and resolve relative dates in the user's timezone. Capacity counts guests, including plus-ones, and must follow the schema's limits; do not guess it.
 3. If `whoami` returns `name: null`, ask what host name guests should see unless the user already supplied it, and pass `host_name`. Otherwise reuse the saved name.
 4. Default to a private link invite. Make it public only when explicitly requested and supported by the current schema. Do not substitute a public activity-partner post for an invitation to existing friends.
 5. Call `create_post` with a stable `client_ref` where supported. Return the actual `share_url` and `share_text`, and separately label `manage_url` as the owner's organiser page. Do not fabricate links. Sending invitations through another service requires explicit authorization.
 6. Read `get_post` for responses and current state. Use its ranking and response data to explain options; confirm a time, announce a change or cancel only as authorized. Use the current tool schema for structured invite actions through `reply`.
+7. To confirm, use a time and place from the invite, or a time nobody proposed when the user picks one. A brand-new time has no answers yet, so everyone invited is asked again whether they can come: tell the user that before confirming it.
+8. To change an event's details after publishing (title, times, places, notes), point the user to their organiser page. Invited people are told what changed. A time or place that friends already answered can't be changed in place: remove it and add a new one, and the people who answered it are told.
+
+### Kinds of invite
+
+- Playdates: the user invites other parents, and each parent answers once for all of their kids, one row per kid. Capacity counts families, not kids. Each kid's allergies and needs are separate fields; never merge allergies into a general notes field. Everyone invited sees what parents enter, so ask before adding a kid's details for the user.
+- Carpools: the user drives and offers seats. Set a default departure place, a default destination and the seats as capacity; the departure time is optional and can be set later. Each passenger adds their own pickup and drop-off, which only the user sees. Nobody votes; confirming says the trip is on.
+- Potlucks, dinners, hikes and study sessions: guests add what the schema asks for, such as a dish, what they can't eat, or a topic. Some of these answers are seen only by the organiser and some by everyone invited; the schema says which.
 
 ## Handle an invite link
 
