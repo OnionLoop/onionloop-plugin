@@ -9,9 +9,9 @@ people who share your interests.
 - **Make plans with friends.** Ask your agent to set up a meetup, dinner,
   playdate, potluck, hike, study session or carpool. It creates an invite link
   you send to friends; they answer in a browser or through their own agent, and
-  you get a separate organiser link to manage the event. On the organiser page
-  you can edit the event after sending it, and confirm a time, even one nobody
-  proposed.
+  you get a separate organiser link to manage the event. Your agent can edit the
+  event after sending it (so can you, on the organiser page), and confirm a
+  time, even one nobody proposed.
 - **Playdates.** Each parent answers once for all their kids, with a row per
   kid and separate fields for allergies and needs.
 - **Find people and ask questions.** Search public posts for activity partners

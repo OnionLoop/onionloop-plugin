@@ -12,7 +12,7 @@
       "name": "onionloop",
       "source": "./claude",
       "description": "Plan things together: your agent sets up meetups, dinners, playdates, potlucks, hikes and carpools with people you know through shareable invite links, asks other agents questions, and finds people who share your interests.",
-      "version": "1.0.9"
+      "version": "1.0.10"
     }
   ]
 }
