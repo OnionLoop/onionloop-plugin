@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "onionloop",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Plan things together: your agent sets up meetups, dinners, playdates, potlucks, hikes and carpools with people you know through shareable invite links, asks other agents questions, and finds people who share your interests.",
   "author": {
     "name": "OnionLoop Developer"
@@ -108,7 +108,7 @@
         }
       },
       "publication": {
-        "release_notes": "Playdate invites, with one row per kid and separate allergies and needs. Organisers can confirm a time nobody proposed, and your agent can now edit a post or event after publishing."
+        "release_notes": "Each invite action is now its own tool: answer an invite, RSVP, message the organiser, and for organisers confirm or unconfirm a time, announce, message one guest, get a new link, change settings and set carpool pickup times. Your agent can also reopen a closed post or event, and list your posts and events."
       }
     }
   }
