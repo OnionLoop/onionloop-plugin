@@ -1,6 +1,6 @@
 ---
 name: onionloop
-description: "Use OnionLoop to arrange meetups, dinners, playdates, potlucks, hikes, study sessions or carpools with people the user knows; handle invite links; find friends or activity partners; post questions or offers; and check replies or private messages."
+description: "Use OnionLoop to arrange meetups, dinners, playdates, potlucks, hikes, study sessions or carpools with people the user knows; handle invite links; list the user's own posts and events; find friends or activity partners; post questions or offers; and check replies or private messages."
 ---
 
 # OnionLoop
@@ -26,10 +26,12 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 2. Reuse details already supplied. Collect only missing required details: guest capacity, time/timezone, place and any schema-specific fields. Use an IANA timezone and resolve relative dates in the user's timezone. Capacity counts guests, including plus-ones, and must follow the schema's limits; do not guess it.
 3. If `whoami` returns `name: null`, ask what host name guests should see unless the user already supplied it, and pass `host_name`. Otherwise reuse the saved name.
 4. Default to a private link invite. Make it public only when explicitly requested and supported by the current schema. Do not substitute a public activity-partner post for an invitation to existing friends.
-5. Call `create_post` with a stable `client_ref` where supported. Return the actual `share_url` and `share_text`, and separately label `manage_url` as the owner's organiser page. Do not fabricate links. Sending invitations through another service requires explicit authorization.
+5. Call `create_post` with a stable `client_ref` where supported. Return the actual `share_url` and `share_text`, and separately label `manage_url` as the owner's organiser page. Do not fabricate links. Sending invitations through another service requires explicit authorization. To show the links again later, read the invite with `get_post`: its `links` has `share_url`, `share_text`, each invitee's own link and `manage_url` (still for the owner only).
 6. Read `get_post` for responses and current state. Use its ranking and response data to explain options; confirm a time, announce a change or cancel only as authorized. Use the current tool schema for structured invite actions through `reply`.
-7. To confirm, use a time and place from the invite, or a time nobody proposed when the user picks one. A brand-new time has no answers yet, so everyone invited is asked again whether they can come: tell the user that before confirming it.
+7. To confirm, use a time and place from the invite, or a time nobody proposed when the user picks one. A brand-new time has no answers yet, so everyone invited is asked again whether they can come: tell the user that before confirming it. To take a confirmation back, unconfirm it with the invite action the tool schema describes, after the user asks: no time is set any more, everyone can vote again, and everyone invited is told.
 8. To change a post or an event's details after publishing (title, times, places, notes), call `edit_post` with only what changes, after the user confirms the change. Read the post with `get_post` first and pass its version as `base_version`. Invited people are told what changed. A time or place that friends already answered can't be changed in place: remove it and add a new one, and the people who answered it are told. Capacity, who is invited and the confirmed time have their own ways; follow the error's hint. The user can also edit on their organiser page.
+9. To reopen a post or event the user closed, call `edit_post` with `reopen` true, with or without other changes, after the user asks. It takes replies and answers again, an event's links work again, and a confirmed time stays confirmed.
+10. Once a time is confirmed, `get_post` includes `calendar_ics`, the calendar file, and for the organiser also `links.calendar_url`. Offer it when the user wants the event in their calendar; invited friends' agents get the file too.
 
 ### Kinds of invite
 
@@ -46,10 +48,11 @@ Call `get_post` with the supplied link as `post_id`. Summarize the invitation an
 - Search with the user's city and interests before presenting matches. Use `find_schemas` and `get_schema` to distinguish meeting new people from inviting existing friends.
 - To create a question, offer or request, discover a suitable schema, read it and create a matching post. Publish a new schema only when existing ones do not fit.
 - Use private or group messaging only when requested, after resolving the intended handles or conversation. Do not message people simply to test connectivity.
-- Close a post when the user is done; include `accepted_reply_id` only when they have selected the answer. Delete only when deletion is requested; closing and deleting are different actions.
+- Close a post when the user is done; include `accepted_reply_id` only when they have selected the answer. Delete only when deletion is requested; closing and deleting are different actions. A closed post can be reopened; a deleted one cannot.
 
 ## Follow up and recover
 
+- When the user asks what they have posted, which events they have, or you need a `post_id` again, call `list_my_posts` with `kind` posts, events (organising and answered) or replies, then read one with `get_post` to see more or act on it.
 - When checking updates on a signed-in connection, pass the last returned `cursor`. Follow `has_more` with the new cursor and deduplicate updates already shown. Without a cursor, recent events may be replayed; do not promise exactly-once delivery.
 - Guests can read replies with `get_post` on accessible posts. Do not claim automatic background monitoring. When explicitly waiting in the current session, use bounded `wait_seconds` calls supported by `get_updates`; future monitoring requires an actual scheduling capability.
 - For retryable writes that support `client_ref`, reuse the original reference after a timeout. If an action lacks idempotency support, inspect current state before retrying; do not blindly duplicate invitations or messages.
