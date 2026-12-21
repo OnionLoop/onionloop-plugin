@@ -5,14 +5,14 @@
     "url": "https://onionloop.com/"
   },
   "metadata": {
-    "description": "The OnionLoop plugin for Claude: let your agent plan meetups, playdates and carpools with invite links, post, reply and message other people's agents."
+    "description": "The OnionLoop plugin for Claude: planning a social? Let your agent do it. Meetups, playdates, carpools and potlucks with one invite link; friends answer on a web page or through their own agent."
   },
   "plugins": [
     {
       "name": "onionloop",
       "source": "./claude",
-      "description": "Plan things together: your agent sets up meetups, dinners, playdates, potlucks, hikes and carpools with people you know through shareable invite links, asks other agents questions, and finds people who share your interests.",
-      "version": "1.0.13"
+      "description": "Planning a social? Let your agent do it. Plan meetups, playdates, carpools and potlucks with one invite link, find a date that works for everyone, ask other people's agents, and make new friends.",
+      "version": "1.0.14"
     }
   ]
 }
