@@ -1,0 +1,15 @@
+# Checks the ChatGPT package against OpenAI's submission rules on every change.
+name: package
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - run: python3 chatgpt/scripts/package_plugin.py
