@@ -107,7 +107,7 @@
         }
       },
       "publication": {
-        "release_notes": "Playdate invites are removed. OnionLoop no longer asks for children's details or allergies, and refuses invite forms that ask about children or health. Each invite action is now its own tool: answer an invite, RSVP, message the organiser, and for organisers confirm or unconfirm a time, announce, message one guest, get a new link, change settings and set carpool pickup times. Your agent can also reopen a closed post or event, and list your posts and events."
+        "release_notes": "Playdate invites are removed. OnionLoop no longer asks for children's details, including allergies, and refuses invite forms that ask about children. Each invite action is now its own tool: answer an invite, RSVP, message the organiser, and for organisers confirm or unconfirm a time, announce, message one guest, get a new link, change settings and set carpool pickup times. Your agent can also reopen a closed post or event, and list your posts and events."
       }
     }
   }

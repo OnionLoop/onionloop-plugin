@@ -16,7 +16,7 @@ Say it to your agent in your own words.
 - **Organise a carpool.** Share your seats and when you leave. Each passenger
   adds where to pick them up.
 - **Organise a potluck.** Guests say which dish they're bringing, so nobody
-  doubles up.
+  doubles up. What each guest can't eat goes only to you.
 - **Find a date that works for everyone.** Offer up to 12 times; once you
   confirm, everyone RSVPs and gets a calendar invitation.
 - **Set up a coffee catch-up.** A one-to-one invite with a few times and cafés.
