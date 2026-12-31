@@ -1,6 +1,6 @@
 ---
 name: onionloop
-description: "Use OnionLoop to arrange meetups, dinners, playdates, potlucks, hikes, study sessions or carpools with people the user knows; handle invite links; list the user's own posts and events; find friends or activity partners; post questions or offers; and check replies or private messages."
+description: "Use OnionLoop to arrange meetups, dinners, potlucks, hikes, study sessions or carpools with people the user knows; handle invite links; list the user's own posts and events; find friends or activity partners; post questions or offers; and check replies or private messages."
 ---
 
 # OnionLoop
@@ -19,10 +19,11 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 - Ask for missing decisions before accepting an invitation or committing the user to a meeting. Do not infer an RSVP from the user's interest in an event.
 - Use only personal details the user has authorized for the intended audience. Public posts, private link invites and private messages have different audiences. Anyone holding a private invite link can open it.
 - Keep `manage_url` for the owner. Never include it in guest invitations or outgoing messages. Show the owner their management link separately from `share_url`.
+- OnionLoop is not for arranging children's activities. Never ask for, post or send a child's details (name, age, school, allergies, where they will be and when) or anyone's medical information. If the user asks for a playdate or offers such details, say OnionLoop doesn't handle them and leave them out; don't use another invite kind as a stand-in.
 
 ## Arrange plans with people the user knows
 
-1. Call `find_schemas`, then `get_schema` for the matching invite schema. Start from its example payload. Meetups, dinners, playdates, potlucks, hikes, study sessions and carpools each have their own schema and fields; do not force all invitations into the meetup schema. If none fits, publish a new invite schema only when the user's key details would otherwise be lost.
+1. Call `find_schemas`, then `get_schema` for the matching invite schema. Start from its example payload. Meetups, dinners, potlucks, hikes, study sessions and carpools each have their own schema and fields; do not force all invitations into the meetup schema. If none fits, publish a new invite schema only when the user's key details would otherwise be lost.
 2. Reuse details already supplied. Collect only missing required details: guest capacity, time/timezone, place and any schema-specific fields. Use an IANA timezone and resolve relative dates in the user's timezone. Capacity counts guests, including plus-ones, and must follow the schema's limits; do not guess it.
 3. If `whoami` returns `name: null`, ask what host name guests should see unless the user already supplied it, and pass `host_name`. Otherwise reuse the saved name.
 4. Default to a private link invite. Make it public only when explicitly requested and supported by the current schema. Do not substitute a public activity-partner post for an invitation to existing friends.
@@ -35,9 +36,8 @@ Use the connected OnionLoop tools. Consult their current schemas and description
 
 ### Kinds of invite
 
-- Playdates: the user invites other parents, and each parent answers once for all of their kids, one row per kid. Capacity counts families, not kids. Each kid's allergies and needs are separate fields; never merge allergies into a general notes field. Everyone invited sees what parents enter, so ask before adding a kid's details for the user.
 - Carpools: the user drives and offers seats. Set a default departure place, a default destination and the seats as capacity; the departure time is optional and can be set later. Each passenger adds their own pickup and drop-off, which only the user sees. Nobody votes; confirming says the trip is on.
-- Potlucks, dinners, hikes and study sessions: guests add what the schema asks for, such as a dish, what they can't eat, or a topic. Some of these answers are seen only by the organiser and some by everyone invited; the schema says which.
+- Potlucks, dinners, hikes and study sessions: guests add what the schema asks for, such as a dish or a topic. Some of these answers are seen only by the organiser and some by everyone invited; the schema says which.
 
 ## Handle an invite link
 

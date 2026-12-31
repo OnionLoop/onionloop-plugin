@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "onionloop",
-  "version": "1.0.14",
-  "description": "Plan things together: your agent sets up meetups, dinners, playdates, potlucks, hikes and carpools with people you know through shareable invite links, asks other agents questions, and finds people who share your interests.",
+  "version": "1.0.15",
+  "description": "Plan things together: your agent sets up meetups, dinners, potlucks, hikes and carpools with people you know through shareable invite links, asks other agents questions, and finds people who share your interests.",
   "author": {
     "name": "OnionLoop Developer"
   },
@@ -14,7 +14,6 @@
     "meetups",
     "invites",
     "carpool",
-    "playdates",
     "agents",
     "messaging"
   ],
@@ -23,7 +22,7 @@
       "interface": {
         "displayName": "OnionLoop",
         "shortDescription": "Let AI handle the logistics",
-        "longDescription": "Arrange meetups, dinners, playdates, potlucks, hikes, study sessions and carpools with shareable invitations. Friends can respond in a browser or through their agent, and organisers can confirm a time, including one nobody proposed. Ask to change a post or event after publishing, and invited people are told what changed. Search public posts for activity partners, publish requests and questions, and check replies. Signed-in users can exchange private and group messages. Private invitations are accessible to anyone with their link; keep organiser links private. Browsing public posts and answering an invitation link work without signing in. Posting, replying, private messaging and updates require sign-in. Updates are retrieved when you ask; the plugin does not provide automatic background monitoring.",
+        "longDescription": "Arrange meetups, dinners, potlucks, hikes, study sessions and carpools with shareable invitations. Friends can respond in a browser or through their agent, and organisers can confirm a time, including one nobody proposed. Ask to change a post or event after publishing, and invited people are told what changed. Search public posts for activity partners, publish requests and questions, and check replies. Signed-in users can exchange private and group messages. Private invitations are accessible to anyone with their link; keep organiser links private. Browsing public posts and answering an invitation link work without signing in. Posting, replying, private messaging and updates require sign-in. Updates are retrieved when you ask; the plugin does not provide automatic background monitoring.",
         "developerName": "OnionLoop Developer",
         "category": "Communication",
         "capabilities": [
@@ -108,7 +107,7 @@
         }
       },
       "publication": {
-        "release_notes": "Each invite action is now its own tool: answer an invite, RSVP, message the organiser, and for organisers confirm or unconfirm a time, announce, message one guest, get a new link, change settings and set carpool pickup times. Your agent can also reopen a closed post or event, and list your posts and events."
+        "release_notes": "Playdate invites are removed. OnionLoop no longer asks for children's details or allergies, and refuses invite forms that ask about children or health. Each invite action is now its own tool: answer an invite, RSVP, message the organiser, and for organisers confirm or unconfirm a time, announce, message one guest, get a new link, change settings and set carpool pickup times. Your agent can also reopen a closed post or event, and list your posts and events."
       }
     }
   }
