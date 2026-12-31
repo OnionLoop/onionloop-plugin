@@ -26,6 +26,19 @@ def require(condition, message):
         raise ValueError(message)
 
 
+BARRED_IN_LISTING = re.compile(r'\b(best|cheapest|official|#1|free trial|discount|endorsed|MCP|plugin by|playdates?|kids?|child(ren)?)\b', re.IGNORECASE)
+
+
+def contrast(color, background):
+    """WCAG contrast ratio of two #RRGGBB colours."""
+    def luminance(value):
+        parts = [int(value[i:i+2],16)/255 for i in (1,3,5)]
+        r,g,b = [c/12.92 if c <= 0.03928 else ((c+0.055)/1.055)**2.4 for c in parts]
+        return 0.2126*r + 0.7152*g + 0.0722*b
+    light, dark = sorted([luminance(color), luminance(background)], reverse=True)
+    return (light+0.05)/(dark+0.05)
+
+
 def package(ready=False):
     manifest = json.loads((MANIFESTS / 'plugin.json').read_text())
     mcp = json.loads((MANIFESTS / 'mcp.json').read_text())
@@ -43,7 +56,20 @@ def package(ready=False):
     require(interface['category'] == 'Communication', 'Category')
     for field in ['websiteURL','supportURL','privacyPolicyURL','termsOfServiceURL']:
         require(interface.get(field,'').startswith('https://'), field)
+        require(len(interface[field]) <= 1024 and '@' not in interface[field], field)
+    require(len(manifest['description']) <= 4000 and len(manifest.get('keywords',[])) <= 25, 'Description or keywords')
+    require(len(interface['capabilities']) <= 20, 'Capabilities')
+    for field, background in [('brandColor','#FFFFFF'), ('brandColorDark','#212121')]:
+        require(contrast(interface[field], background) >= 2, field)
+    # Guidelines 1.3 and 3.2: no promotion or endorsement in the listing, and nothing aimed at children.
+    listing = ' '.join([manifest['description'], interface['displayName'], interface['shortDescription'], interface['longDescription'], *manifest.get('keywords',[])])
+    require(not BARRED_IN_LISTING.search(listing), 'Listing wording')
+    # Reviewer sign-in goes in the dashboard form, never in the public ZIP.
+    review = json.dumps(ext['review'])
+    require(not re.search(r'test_credentials|reviewer_instructions|[\w.+-]+@[\w-]+\.\w+', review), 'Reviewer access in the ZIP')
+    require(bool(ext['publication'].get('release_notes','').strip()), 'Release notes')
     prompts = interface['defaultPrompt']
+    require(len(set(prompts)) == len(prompts) and not any('@' in s for s in prompts), 'Starter prompts')
     require(isinstance(prompts,list) and 1 <= len(prompts) <= 3 and all(0 < len(s) <= 128 for s in prompts), 'Starter prompts')
     require(mcp['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json', 'MCP schema')
     require(set(mcp['mcpServers']) == {'onionloop'}, 'MCP server inventory')
@@ -51,7 +77,13 @@ def package(ready=False):
     require(server['type'] == 'streamable-http' and server['url'] == 'https://mcp.onionloop.com/mcp', 'MCP transport')
     require(not server.get('headers'), 'Do not package credentials')
     auth = server['extensions']['com.openai']['auth']
-    require(auth == {'type':'mixed','client':{'mode':'dcr'},'baseScopes':['onionloop']}, 'MCP authentication')
+    # OpenAI wants the OAuth addresses in the ZIP even though the server publishes them (deploy/submission, mcp.json).
+    require(auth == {
+        'type':'mixed','client':{'mode':'dcr'},'baseScopes':['onionloop'],
+        'authorizationUrl':'https://mcp.onionloop.com/oauth/authorize',
+        'tokenUrl':'https://mcp.onionloop.com/oauth/token',
+        'registrationUrl':'https://mcp.onionloop.com/oauth/register',
+    }, 'MCP authentication')
     cases = ext['review']['test_cases']
     require(len(cases['positive']) == 5 and len(cases['negative']) == 3, 'Review case counts')
     for kind, rows in cases.items():
@@ -84,7 +116,9 @@ def package(ready=False):
         files.append(skill)
     files = sorted(set(files))
     require(all(not f.is_symlink() and f.resolve().is_relative_to(ROOT.resolve()) for f in files), 'Unsafe path')
-    evidence = json.loads((ROOT/'review/readiness.json').read_text())
+    # Kept out of Git, so a fresh checkout such as CI has none: that is a gap, not an error.
+    readiness = ROOT/'review/readiness.json'
+    evidence = json.loads(readiness.read_text()) if readiness.exists() else {'review/readiness.json': False}
     gaps = [key for key,value in evidence.items() if value is not True]
     if not ext['review'].get('demo_recording_url'):
         gaps.append('demo_recording_url')

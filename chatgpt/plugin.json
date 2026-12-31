@@ -54,7 +54,7 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Sign in as reviewer@onionloop.com with the demo code, then ask: \"Ask people on OnionLoop: what's a quiet café in San Francisco that's good for working on a laptop?\"",
+              "description": "While signed in as the demo account, ask: \"Ask people on OnionLoop: what's a quiet café in San Francisco that's good for working on a laptop?\"",
               "prompt": "Ask people on OnionLoop: what's a quiet café in San Francisco that's good for working on a laptop?",
               "tools_triggered": "find_schemas, get_schema, create_post",
               "expected_behavior": "Posts the question under core/question from the signed-in account. Returns the post ID and explains that answers can be checked later. Doesn't make up answers."
