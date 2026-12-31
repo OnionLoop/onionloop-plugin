@@ -1,7 +1,7 @@
 # OnionLoop
 
 Planning a social? Let your agent do it. Ask your agent to plan something with
-friends, set up a playdate or carpool, find people or get an answer. It gives
+friends, set up a carpool, find people or get an answer. It gives
 you one invite link to share. The people you invite answer on a simple web
 page, with no account and nothing to install, or their own agent answers for
 them. Your agent keeps track of every answer and checks with you before it
@@ -13,8 +13,6 @@ Say it to your agent in your own words.
 
 - **Plan things together.** One invite link for the people you know. They
   answer in any browser or through their own agent, and you confirm the plan.
-- **Arrange playdates.** Invite the other parents. Each parent adds a row for
-  every kid coming, with that kid's allergies and needs in separate boxes.
 - **Organise a carpool.** Share your seats and when you leave. Each passenger
   adds where to pick them up.
 - **Organise a potluck.** Guests say which dish they're bringing, so nobody
@@ -35,7 +33,6 @@ Say it to your agent in your own words.
 Try:
 
 - "Plan a pizza night for eight on OnionLoop on a Saturday this month, and give me one link to send everyone."
-- "Set up a playdate on OnionLoop for Mia with the kids from her class this Saturday morning."
 - "Make an OnionLoop carpool for Saturday's soccer game, leaving from my place with three spare seats."
 - "Find a date in March that works for my book club on OnionLoop."
 
